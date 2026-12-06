@@ -1,0 +1,19 @@
+
+Market Produce
+==============
+
+Maddie and Camile were in Ecuador Summer of 2026.  collected some samples.
+Chris works with them.
+
+I am helping with the sequence files…
+
+https://drive.google.com/drive/u/0/folders/1wwPAgdjCuhwp0GpWNIPLy-uf-jemupWy
+
+tin@Weasel:/mnt/c/tin/dataCache/MarketProduce_AI-12046_Maddie$ ls -lh
+total 833M
+drwxrwxrwx 1 tin tin 4.0K Dec  5 20:27 AI-12046_assembly
+-rwxrwxrwx 1 tin tin  31M Dec  5 20:25 AI-12046_assembly-20261206T042430Z-1-001.zip
+-rwxrwxrwx 1 tin tin 802M Oct  8 21:03 AI-12046_results_small.zip
+
+
+
