@@ -146,8 +146,9 @@ reconstitute_fasta_4genbank () {
 
 	[[ -d annotAssembly4genbank ]] || mkdir annotAssembly4genbank
 
-	for i in A*_1_1_assembly.fasta; do
-	#for i in A*_assembly.fasta; do
+	#for i in A*_1_1_assembly.fasta; do
+	for i in A*_assembly.fasta; do
+	#for i in A*_30_30_assembly.fasta; do
 		string1="${i%.fasta}"  # this case basename $i .fasta has same result
 
 		#sed 's/^>.*$/& molecule_type=chromosome/' mob_out/chromosome.fasta > annotated_assembly.fasta
@@ -160,7 +161,13 @@ reconstitute_fasta_4genbank () {
 			for f in ${string1}.MOB_OUT/plasmid_*.fasta; do
 				cluster=$(basename "$f" .fasta)
 				#sed "s/^>.*$/& molecule_type=plasmid cluster=${cluster}/" "$f" >> annotated_assembly.fasta
-				sed "s/^>.*$/& [organism=Escherichia coli] [plasmid-name=unamed_${cluster}]/" "$f" >> annotAssembly4genbank/${string1}.fasta
+				sed "s/^>.*$/& [organism=Escherichia coli] [plasmid-name=unnamed_${cluster}]/" "$f" >> annotAssembly4genbank/${string1}.fasta 
+				# unnamed has 2 n!!!   still not liking unnamed_plasmid_AA327... use sed to takeout middle "_plasmid_AA" and see? 
+				# sed -i '/^>/ s/_plasmid_AA//' *.fasta
+				# sed -i '/^>/ s/_plasmid_A[A-G]//' *.fasta
+				# at least 1 isolate had duplicate unnamed327 , think duplicate name was no good.
+				# for sure, after unmamed-----, it has to be just digits, can be any string, cant be hex. probably no - either.
+
 			done
 		fi
 
@@ -174,8 +181,8 @@ reconstitute_fasta_4genbank () {
 main () {
 
 	setup
-	run_mob_recon 
-	#reconstitute_fasta_4genbank
+	#run_mob_recon 
+	reconstitute_fasta_4genbank
 
 } # end main() ________________________________________________________________
 
