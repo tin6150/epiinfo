@@ -260,3 +260,30 @@ cd -
 # grep -h -v ^sample_id *MOBre/mge.report.txt | grep -v ^sample_id >> MOB_recon_combined.mge.report.tsv
 # these file don't have end of file char, could not use cat.  thx for -h in grep.  hopefully it is no longer a problem this way
 # cp -pi MOB_recon_combined.mge.report.tsv  ~/tin-git-Ctin/epiinfo/ecuador23_Tilden/result
+
+
+
+# fasta header that were rejected:
+# AI-5395_19_19_5    # this is how the original fasta was.  reject cuz no def of chromosome or plasmid
+# rejected as well:
+# 	>AI-5395_2_2_1 [organism=Escherichia coli] [location=chromosome]
+#	>AI-5395_2_2_4 [organism=Escherichia coli] [plasmid-name=unnamed]
+#	>AI-5395_2_2_2 [organism=Escherichia coli] [plasmid-name=unnamed]   # multiple unnamed need to have number differentiating them
+#   >AI-5395_2_2_3 [organism=Escherichia coli] [plasmid-name=unnamed]
+# rejected as well, after "unnamed", only allow digits, not alphanumeric, think no symbos either:
+#	AI-5395_9_9_assembly.fasta:>AI-5395_9_9_2 [organism=Escherichia coli] [plasmid-name=unnamed_plasmid_AA327]
+
+
+
+# works:
+# =====
+# 	>AI-5395_2_2_1 [organism=Escherichia coli] [location=chromosome]    # if there were no plasmid, multiple chr entries acceptable, no enumeration to make them uniq necessary.
+
+# works too:
+# =========
+# 	>AI-5395_1_1_0 [organism=Escherichia coli] [location=chromosome]
+# 	>AI-5395_1_1_1 [organism=Escherichia coli] [location=chromosome]
+#	>AI-5395_1_1_2 [organism=Escherichia coli] [plasmid-name=unamed1]
+#	>AI-5395_1_1_3 [organism=Escherichia coli] [plasmid-name=unamed2]
+#   >AI-5395_1_1_4 [organism=Escherichia coli] [plasmid-name=unamed3]
+
